@@ -2,8 +2,8 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "scenaro",
   "displayName": "Scenaro",
-  "version": "0.4.0",
-  "description": "Install the Scenaro shopping assistant on a website, Shopify or Magento store, then inspect and manage it from your coding agent.",
+  "version": "0.4.2",
+  "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
   "author": {
     "name": "Scenaro",
     "email": "hello@scenaro.io",

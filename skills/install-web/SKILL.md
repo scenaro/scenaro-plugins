@@ -21,7 +21,11 @@ The publication ID is public. No API key belongs in the browser code.
 
 ## React
 
-Add `@scenaro/sdk` to the project's dependencies with the package manager its lockfile shows. Check that its peer dependencies are present: `react`, `react-dom`, `livekit-client` and `@livekit/components-react`.
+The developer adds the packages. Do not install them. Read `package.json` and check for `@scenaro/sdk` and its peer dependencies: `react`, `react-dom`, `livekit-client` and `@livekit/components-react`.
+
+If one is missing, name it, point to https://docs.scenaro.io/install/sdk/ and wait until the developer has added it. `@scenaro/sdk` is Scenaro's own package (MIT, source at https://github.com/scenaro/sdk). This example was written for version 0.4.
+
+Then write the component:
 
 ```tsx
 import { RoomAudioRenderer } from '@livekit/components-react';
@@ -69,6 +73,8 @@ When the scenario declares frontend tools, pass handlers with the same names in 
 
 ## Other JavaScript
 
+The developer adds `@scenaro/sdk` and `livekit-client` first, as above.
+
 ```ts
 import { ScenaroSession } from '@scenaro/sdk';
 import { RoomEvent, Track, type Room } from 'livekit-client';
@@ -93,6 +99,8 @@ export const stopAssistant = () => session.end();
 ```
 
 ## Widget script
+
+This tag loads Scenaro's script from `cdn.scenaro.io` on the site. Say so, and add it only once the person agrees.
 
 ```html
 <script src="https://cdn.scenaro.io/widget.js" data-publication-id="PUBLICATION_ID"></script>
