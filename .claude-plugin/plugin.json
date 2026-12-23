@@ -1,0 +1,29 @@
+{
+  "name": "scenaro",
+  "version": "0.4.0",
+  "description": "Install the Scenaro shopping assistant on a website, Shopify or Magento store, then inspect and manage it from your coding agent.",
+  "author": {
+    "name": "Scenaro",
+    "email": "hello@scenaro.io",
+    "url": "https://scenaro.io"
+  },
+  "homepage": "https://mcp.scenaro.io/docs",
+  "keywords": [
+    "ecommerce",
+    "shopping-assistant",
+    "voice",
+    "shopify",
+    "magento",
+    "mcp",
+    "scenaro"
+  ],
+  "mcpServers": "./.mcp.json",
+  "repository": "https://github.com/scenaro/scenaro-plugins",
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://mcp.scenaro.io/privacy",
+  "displayName": "Scenaro",
+  "documentationUrl": "https://docs.scenaro.io",
+  "supportUrl": "https://mcp.scenaro.io/support",
+  "termsOfServiceUrl": "https://mcp.scenaro.io/terms",
+  "license": "MIT"
+}
