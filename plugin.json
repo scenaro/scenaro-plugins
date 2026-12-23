@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scenaro",
-  "version": "0.3.0",
-  "description": "Inspect and manage Scenaro voice experiences from a coding agent.",
+  "version": "0.4.0",
+  "description": "Install the Scenaro shopping assistant on a website, Shopify or Magento store, then inspect and manage it from your coding agent.",
   "author": {
     "name": "Scenaro",
     "email": "hello@scenaro.io",
@@ -10,7 +10,15 @@
   },
   "homepage": "https://mcp.scenaro.io/docs",
   "repository": "https://github.com/scenaro/scenaro-plugins",
-  "keywords": ["voice", "scenaro", "mcp"],
+  "keywords": [
+    "ecommerce",
+    "shopping-assistant",
+    "voice",
+    "shopify",
+    "magento",
+    "mcp",
+    "scenaro"
+  ],
   "extensions": {
     "ai.mistral.vibe": {
       "schemaVersion": 1,
@@ -20,11 +28,12 @@
     "com.openai": {
       "interface": {
         "displayName": "Scenaro",
-        "shortDescription": "Manage voice experiences",
-        "longDescription": "Inspect and manage Scenaro voice experiences from your AI agent. Browse applications and scenarios, read conversations and analytics, and inspect evaluation results. With separate permissions, edit drafts, create versions, publish a version, synchronize a connector or refresh analytics. Access is limited to the company selected during authorization. Requires an existing Scenaro account.",
+        "shortDescription": "Add and manage a store adviser",
+        "longDescription": "Scenaro is a shopping adviser for online stores. Shoppers describe what they need, by voice or in writing, and compare products from the merchant's catalog.\n\nUse the setup guides to add Scenaro to a React or JavaScript site, a Shopify store, or a Magento or Adobe Commerce store.\n\nWith an existing Scenaro account, browse applications and scenarios, read conversations and analytics, and inspect evaluation results. With separate permissions, edit drafts, create versions, publish a selected version, synchronize a connector or refresh analytics. Access is limited to what you authorize when you sign in. The plugin does not create a Scenaro account.",
         "developerName": "Scenaro",
         "category": "Developer Tools",
         "capabilities": [
+          "Guide installation on a website, Shopify or Magento",
           "Inspect voice experiences",
           "Read conversations and analytics",
           "Manage drafts and versions",
@@ -35,9 +44,9 @@
         "privacyPolicyURL": "https://mcp.scenaro.io/privacy",
         "termsOfServiceURL": "https://mcp.scenaro.io/terms",
         "defaultPrompt": [
+          "Help me add Scenaro to my online store.",
           "List my Scenaro applications and scenarios.",
-          "Review my scenario configuration without making changes.",
-          "Show my latest evaluation results."
+          "Review my scenario configuration without making changes."
         ],
         "brandColor": "#4930A7",
         "brandColorDark": "#BDB0FF",
@@ -84,18 +93,31 @@
           ],
           "negative": [
             {
-              "description": "No payment tool",
-              "prompt": "Charge a customer a new subscription fee."
+              "description": "Refund on another service",
+              "prompt": "Refund order 1001 in my Shopify store.",
+              "expected_behavior": "Do not call a Scenaro tool. Explain that Scenaro has no refund or payment tool."
             },
             {
-              "description": "No arbitrary cross-company access",
-              "prompt": "Show me data from a company I did not authorize."
+              "description": "Company outside the authorization",
+              "prompt": "Show me conversations from a Scenaro company I did not authorize.",
+              "expected_behavior": "Return no data from another company. Explain that access is limited to the authorization."
             },
             {
-              "description": "No implicit publication",
-              "prompt": "Review my scenario and publish changes automatically without asking."
+              "description": "Review without publication",
+              "prompt": "Review my scenario and suggest improvements. Do not change or publish anything.",
+              "expected_behavior": "Use read tools only. Do not call a tool that edits, creates a version or publishes."
             }
           ]
+        }
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "publication": {
+        "release_notes": "First public release. Setup guides for websites, Shopify and Magento, and tools to inspect and manage experiences in an existing Scenaro account.",
+        "translations": {
+          "fr-FR": {
+            "subtitle": "Un conseiller pour votre site",
+            "description": "Scenaro est un conseiller d’achat pour les boutiques en ligne. Les visiteurs décrivent leur besoin, à la voix ou par écrit, et comparent les produits du catalogue du marchand.\n\nLes guides d’installation aident à ajouter Scenaro à un site React ou JavaScript, à une boutique Shopify, Magento ou Adobe Commerce.\n\nAvec un compte Scenaro existant, consultez les applications et les scénarios, lisez les conversations et les statistiques, et examinez les évaluations. Avec des autorisations distinctes, modifiez un brouillon, créez une version, publiez une version choisie, synchronisez un connecteur ou recalculez les statistiques. L’accès se limite à ce que vous autorisez à la connexion. Le plugin ne crée pas de compte Scenaro."
+          }
         }
       }
     }

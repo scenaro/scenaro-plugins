@@ -2,12 +2,19 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.scenaro/mcp",
   "title": "Scenaro",
-  "description": "Inspect and manage Scenaro voice experiences with company-scoped OAuth.",
-  "version": "0.3.0",
+  "description": "Inspect and manage Scenaro shopping assistants for online stores. Scenaro account required.",
+  "version": "0.4.0",
   "remotes": [
     {
       "type": "streamable-http",
       "url": "https://mcp.scenaro.io/mcp"
+    }
+  ],
+  "websiteUrl": "https://mcp.scenaro.io",
+  "icons": [
+    {
+      "src": "https://scenaro.io/logo-mark.png",
+      "mimeType": "image/png"
     }
   ]
 }

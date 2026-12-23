@@ -1,14 +1,15 @@
 """Validate and package public plugin metadata. No server implementation or credentials."""
 from pathlib import Path
 import json
+import re
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
 version = json.loads((root / 'server.json').read_text())['version']
-endpoint = 'https://mcp.scenaro.io/mcp'
+origin = 'https://mcp.scenaro.io'
+endpoint = origin + '/mcp'
 schema = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
 mcp_schema = 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json'
-description = 'Inspect and manage Scenaro voice experiences from a coding agent.'
 
 
 def load(path):
@@ -21,78 +22,114 @@ def require(condition, message):
 
 
 portable = load('plugin.json')
+description = portable['description']
 require(portable['$schema'] == schema, 'plugin.json schema')
 require(set(portable) <= {
     '$schema', 'name', 'version', 'description', 'author', 'homepage',
     'repository', 'license', 'keywords', 'extensions',
 }, 'plugin.json has a field Mistral rejects')
 require(portable['name'] == 'scenaro' and portable['version'] == version, 'plugin.json identity')
-require(portable['description'] == description, 'plugin.json description')
+require(120 <= len(description) <= 160, 'description length (Antigravity recommends 120-160)')
 vibe = portable['extensions']['ai.mistral.vibe']
 require(vibe['schemaVersion'] == 1 and vibe['toolNamespace'] == 'scenaro', 'Mistral extension')
-listing = portable['extensions']['com.openai']['interface']
+
+openai = portable['extensions']['com.openai']
+listing = openai['interface']
 require(len(listing['displayName']) <= 30 and len(listing['shortDescription']) <= 30, 'listing length')
-require(len(listing['defaultPrompt']) == 3, 'starter prompts')
-cases = portable['extensions']['com.openai']['review']['test_cases']
+require(len(listing['longDescription']) <= 4000, 'listing description length')
+require(1 <= len(listing['defaultPrompt']) <= 3, 'starter prompts')
+require(all(len(prompt) <= 128 for prompt in listing['defaultPrompt']), 'starter prompt length')
+cases = openai['review']['test_cases']
 require(len(cases['positive']) == 5 and len(cases['negative']) == 3, 'review cases')
+require((root / openai['onboardingSkill']).is_file(), 'onboarding skill')
+require(openai['publication']['release_notes'], 'release notes')
+for locale, text in openai['publication']['translations'].items():
+    require(len(text['subtitle']) <= 30 and len(text['description']) <= 4000, locale + ' translation length')
 
 shared = load('mcp.json')
 require(shared['$schema'] == mcp_schema and set(shared) == {'$schema', 'mcpServers'}, 'mcp.json schema')
-server = shared['mcpServers']['scenaro']
-require(server == {'type': 'streamable-http', 'url': endpoint}, 'mcp.json server')
+# Exact matches also guarantee that no header or credential is embedded.
+require(shared['mcpServers'] == {'scenaro': {'type': 'streamable-http', 'url': endpoint}}, 'mcp.json server')
+require(load('.mcp.json') == {'mcpServers': {'scenaro': {'type': 'http', 'url': endpoint}}}, 'Claude MCP config')
+require(load('mcp_config.json') == {'mcpServers': {'scenaro': {'serverUrl': endpoint}}}, 'Antigravity MCP config')
+require(load('server.json')['remotes'] == [{'type': 'streamable-http', 'url': endpoint}], 'registry remote')
 
-claude_mcp = load('.mcp.json')['mcpServers']['scenaro']
-require(claude_mcp == {'type': 'http', 'url': endpoint}, 'Claude MCP config')
-gravity = load('mcp_config.json')
-require(gravity == {'mcpServers': {'scenaro': {'serverUrl': endpoint}}}, 'Antigravity MCP config')
-require('headers' not in claude_mcp and 'headers' not in server, 'Credentials must never be embedded')
 
-for client, mcp in (('cursor', 'mcp.json'), ('claude', '.mcp.json'), ('codex', '.mcp.json')):
+def square(path):
+    """OpenAI and Antigravity both require square icons of at least 128 px."""
+    data = path.read_bytes()
+    if path.suffix == '.png':
+        width, height = int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')
+    else:
+        box = re.search(r'viewBox="([^"]+)"', data.decode())
+        require(box, str(path) + ' viewBox')
+        width, height = map(float, box[1].split()[2:])
+    return width == height >= 128
+
+
+for client in ('cursor', 'claude', 'codex', 'antigravity'):
     manifest = load(f'.{client}-plugin/plugin.json')
-    require(manifest['name'] == 'scenaro' and manifest['version'] == version, client)
-    require(manifest['description'] == description, client + ' description')
-    require(load(mcp)['mcpServers']['scenaro']['url'] == endpoint, client + ' endpoint')
-    for key in ('logo', 'composerIcon', 'composerIconDark', 'logoDark'):
+    for key in ('name', 'version', 'description', 'author', 'homepage', 'repository', 'keywords', 'license'):
+        require(manifest.get(key) == portable.get(key), f'{client} {key} differs from plugin.json')
+    for key in ('logo', 'icon'):
         if key in manifest:
-            require((root / manifest[key]).is_file(), key)
-        if key in listing:
-            require((root / listing[key]).is_file(), 'listing ' + key)
+            require(square(root / manifest[key]), f'{client} {key}')
+for key in ('logo', 'logoDark', 'composerIcon', 'composerIconDark'):
+    require(square(root / listing[key]), 'listing ' + key)
 
 codex = load('.codex-plugin/plugin.json')
 require(codex['interface'] == listing, 'Codex and ChatGPT listings diverged')
-require(codex['extensions']['com.openai']['review'] == portable['extensions']['com.openai']['review'], 'review cases diverged')
+require(codex['extensions']['com.openai'] == {k: v for k, v in openai.items() if k != 'interface'},
+        'Codex and ChatGPT review details diverged')
 
 market = load('.claude-plugin/marketplace.json')
-require(market['name'] == 'scenaro' and market['plugins'][0]['source'] == './', 'Claude marketplace')
-require(market['plugins'][0]['version'] == version, 'Claude marketplace version')
-codex_market = load('.agents/plugins/marketplace.json')
-require(codex_market['plugins'][0]['source']['path'] == './', 'Codex marketplace')
+entry = market['plugins'][0]
+require(market['name'] == 'scenaro' and entry['source'] == './', 'Claude marketplace')
+require(entry['version'] == version and entry['description'] == description, 'Claude marketplace entry')
+require(load('.agents/plugins/marketplace.json')['plugins'][0]['source']['path'] == './', 'Codex marketplace')
 
-skill = (root / 'skills/voice-experiences/SKILL.md').read_text()
-require(skill.startswith('---\nname: voice-experiences\n'), 'skill name')
+for path in sorted((root / 'skills').iterdir()):
+    text = (path / 'SKILL.md').read_text()
+    require(re.match(rf'---\nname: {re.escape(path.name)}\ndescription: \S.{{20,1000}}\n---\n', text), f'skill {path.name}')
 
-assets = sorted((root / 'assets').glob('*.svg'))
-skills = sorted(path for path in (root / 'skills').rglob('*') if path.is_file())
+licence = root / 'LICENSE'
+require(licence.is_file() == ('license' in portable), 'LICENSE file and license field must come together')
+assets = sorted(p for p in (root / 'assets').iterdir() if p.suffix in {'.svg', '.png'})
+if licence.is_file():
+    assets.insert(0, licence)
+skills = sorted((root / 'skills').rglob('SKILL.md'))
 out = root / '.artifacts'
 out.mkdir(exist_ok=True)
 
 
-def pack(name, files):
+def pack(name, files, generated=()):
     with zipfile.ZipFile(out / f'scenaro-{name}-{version}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
         for path in files:
             archive.write(path, str(path.relative_to(root)))
+        for path, content in generated:
+            archive.writestr(path, json.dumps(content, indent=2) + '\n')
     print(f'Validated and packaged {name} {version}')
 
 
-for client, mcp in (('cursor', 'mcp.json'), ('claude', '.mcp.json'), ('codex', '.mcp.json')):
-    files = [root / f'.{client}-plugin/plugin.json', root / mcp, root / 'README.md', *assets, *skills]
-    if client == 'claude':
-        files.append(root / '.claude-plugin/marketplace.json')
-    if client == 'codex':
-        files.extend([root / 'plugin.json', root / 'mcp.json', root / '.agents/plugins/marketplace.json'])
-    pack(client, files)
+common = [root / 'README.md', *assets, *skills]
+pack('cursor', [root / '.cursor-plugin/plugin.json', root / 'mcp.json', *common])
+pack('claude', [root / '.claude-plugin/plugin.json', root / '.claude-plugin/marketplace.json', root / '.mcp.json', *common])
+pack('codex', [root / '.codex-plugin/plugin.json', root / '.agents/plugins/marketplace.json', root / '.mcp.json',
+               root / 'plugin.json', root / 'mcp.json', *common])
+pack('antigravity', [root / '.antigravity-plugin/plugin.json', root / 'mcp_config.json', *common])
+pack('agent', [root / 'plugin.json', root / 'mcp.json', root / 'mcp_config.json', *common])
 
-pack('agent', [
-    root / 'plugin.json', root / 'mcp.json', root / 'mcp_config.json',
-    root / 'README.md', *assets, *skills,
-])
+# OpenAI requires OAuth settings on the server entry. The Agent Plugins 1.0.0 schema rejects
+# extra keys there, so only the OpenAI upload carries them.
+upload = json.loads(json.dumps(shared))
+upload['mcpServers']['scenaro']['extensions'] = {'com.openai': {'auth': {
+    'type': 'oauth',
+    'authorizationUrl': origin + '/oauth/authorize',
+    'tokenUrl': origin + '/oauth/token',
+    'registrationUrl': origin + '/oauth/register',
+    'baseScopes': ['scenaro:read'],
+    'client': {'mode': 'dcr'},
+}}}
+pack('openai', [root / 'plugin.json', *common], [('mcp.json', upload)])
+if 'demo_recording_url' not in openai['review']:
+    print('Note: the OpenAI review also needs review.demo_recording_url, which is not set yet')

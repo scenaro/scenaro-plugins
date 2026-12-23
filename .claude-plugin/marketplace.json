@@ -1,6 +1,6 @@
 {
   "name": "scenaro",
-  "description": "Scenaro voice experiences for coding agents.",
+  "description": "Set up and manage the Scenaro shopping assistant from a coding agent.",
   "owner": {
     "name": "Scenaro",
     "email": "hello@scenaro.io",
@@ -10,8 +10,8 @@
     {
       "name": "scenaro",
       "source": "./",
-      "description": "Inspect and manage Scenaro voice experiences from a coding agent.",
-      "version": "0.3.0",
+      "description": "Install the Scenaro shopping assistant on a website, Shopify or Magento store, then inspect and manage it from your coding agent.",
+      "version": "0.4.0",
       "category": "Developer Tools"
     }
   ]

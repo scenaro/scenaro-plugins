@@ -1,0 +1,29 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "scenaro",
+  "displayName": "Scenaro",
+  "version": "0.4.0",
+  "description": "Install the Scenaro shopping assistant on a website, Shopify or Magento store, then inspect and manage it from your coding agent.",
+  "author": {
+    "name": "Scenaro",
+    "email": "hello@scenaro.io",
+    "url": "https://scenaro.io"
+  },
+  "homepage": "https://mcp.scenaro.io/docs",
+  "repository": "https://github.com/scenaro/scenaro-plugins",
+  "logo": "assets/icon.png",
+  "keywords": [
+    "ecommerce",
+    "shopping-assistant",
+    "voice",
+    "shopify",
+    "magento",
+    "mcp",
+    "scenaro"
+  ],
+  "suggestedPrompts": [
+    "Help me add Scenaro to my online store.",
+    "List my Scenaro applications and scenarios.",
+    "Review my scenario configuration without making changes."
+  ]
+}

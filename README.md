@@ -1,64 +1,90 @@
 # Scenaro plugin
 
-Connect your AI coding agent to Scenaro voice experiences using the hosted MCP service.
+Add the [Scenaro](https://scenaro.io) shopping assistant to an online store, then manage it from your AI agent.
 
-**MCP endpoint:** https://mcp.scenaro.io/mcp
+Scenaro is an AI adviser, by voice or in writing, that helps shoppers describe what they need and compare products from the merchant's catalog.
 
-An existing Scenaro account is required. Your browser opens for OAuth authorization: choose one company and the permissions you want to grant. Read access is required; draft edits, publication, synchronization and analytics refresh each require separate permissions. You can revoke access from the Scenaro Cockpit at https://app.scenaro.io/oauth/connections.
+| You want to | Skill | Scenaro account |
+| --- | --- | --- |
+| Choose how to begin | `get-started` | Not needed |
+| Add Scenaro to a React app, a JavaScript app or any site | `install-web` | Needed to run a conversation |
+| Add Scenaro to a Shopify store | `install-shopify` | Set up from the Shopify app |
+| Add Scenaro to Magento or Adobe Commerce | `install-magento` | Set up from the connector |
+| Inspect or edit existing experiences | `voice-experiences` | Needed |
 
-## Cursor
+The setup skills are plain instructions. They work without connecting an account. The plugin cannot create a Scenaro account: for a site that does not run on Shopify or Magento, write to hello@scenaro.io.
 
-Install this plugin from its repository, or add the MCP server directly:
+## Install
 
-```json
-{"mcpServers":{"scenaro":{"url":"https://mcp.scenaro.io/mcp"}}}
-```
-
-The public listing is submitted from this repository at [cursor.com/marketplace/publish](https://cursor.com/marketplace/publish). Cursor reviews the plugin before it appears in the marketplace.
-
-## Claude Code
-
-This repository is its own marketplace:
+### Claude Code
 
 ```sh
 claude plugin marketplace add scenaro/scenaro-plugins
 claude plugin install scenaro@scenaro
 ```
 
-Open `/mcp` to authenticate. A listing in Anthropic's official directory is a separate review on claude.ai. Anyone who can clone this repository can install the plugin without that review.
+Open `/mcp` to sign in to Scenaro.
 
-## Codex and ChatGPT
+### Codex
 
 ```sh
 codex plugin marketplace add scenaro/scenaro-plugins
+codex plugin add scenaro@scenaro
 ```
 
-The same package is the ChatGPT submission. Upload `.artifacts/scenaro-agent-0.3.0.zip` in the OpenAI plugin submission portal. Before the directory accepts it, Scenaro still has to verify the business identity, verify `mcp.scenaro.io`, and provide a demo recording. The live server already publishes the read-only, destructive, and open-world hints used by that review.
+### Cursor
 
-## Google Antigravity
+Install this plugin from its repository, or add the MCP server:
 
-Antigravity has a marketplace, but installation from it only accepts the curated catalog `antigravity-plugins-official`. A third-party listing goes through Google. Until then, install this repository directly:
+```json
+{"mcpServers":{"scenaro":{"url":"https://mcp.scenaro.io/mcp"}}}
+```
+
+### VS Code with GitHub Copilot
+
+Run "Chat: Install Plugin from Source" and enter `https://github.com/scenaro/scenaro-plugins`.
+
+### Google Antigravity
 
 ```sh
 agy plugin install https://github.com/scenaro/scenaro-plugins
 ```
 
-The app reads `mcp_config.json` and connects to the same MCP server. Authentication uses dynamic client registration, then the Authenticate button in Customizations. You can also drop the folder in `~/.gemini/config/plugins/scenaro`.
+### Mistral Vibe
 
-## Mistral Vibe
+Copy this repository to `~/.vibe/plugins/scenaro`, then run `/reload-plugins` and `/mcp login scenaro`.
 
-Vibe reads the Agent Plugins manifest at `plugin.json`. There is no public Mistral marketplace to submit to. Install the `scenaro-agent` archive, or this repository, as `~/.vibe/plugins/scenaro`, then run `/reload-plugins` and `/mcp login scenaro`. Vibe also loads the Claude Code and Codex manifests, but the root manifest takes precedence.
+### Any other MCP client
 
-## Available capabilities
+Add the remote server `https://mcp.scenaro.io/mcp` (streamable HTTP, OAuth sign-in).
 
-Browse applications and scenarios, inspect conversations, collections, analytics and evaluation results. Separately authorized actions can edit drafts, create versions, publish a selected version, synchronize a connector or refresh analytics. No scenario is automatically published after editing.
+## Try it
 
-[Documentation](https://mcp.scenaro.io/docs) · [Support](https://mcp.scenaro.io/support) · [Privacy](https://mcp.scenaro.io/privacy) · [Terms](https://mcp.scenaro.io/terms)
+- "Help me add Scenaro to my online store."
+- "List my Scenaro applications and scenarios."
+- "Review my scenario configuration without making changes."
 
-This repository contains plugin metadata and static assets only. It contains no credentials, user data or server implementation. Marketplace listings remain subject to each vendor’s review.
+## Permissions and data
 
-## Packaging and releases
+The plugin contains instructions and the address of one remote server, `https://mcp.scenaro.io/mcp`. It runs no local program, hook or telemetry.
 
-GitHub Actions validates the manifests and uploads the ZIPs as workflow artifacts. To prepare a version, keep `server.json`, the root `plugin.json`, the three client manifests, and the Claude marketplace entry on the same version. Commit the changes, then push a matching `v<version>` tag. The workflow creates a draft GitHub release containing the ZIPs. `scenaro-agent` is the package for Mistral and the ChatGPT upload. Directory submission and publisher terms remain separate manual steps.
+When you connect the server:
 
-The private server repository owns the runtime and Terraform deployment. This public repository only packages metadata; it does not deploy AWS resources or publish to vendor directories.
+- You sign in to Scenaro in your browser, then choose what the agent may access.
+- Read access is required. Draft edits, provider credentials, publication, synchronization and analytics refresh each need a separate permission.
+- The agent sends the inputs of each tool call to Scenaro. Scenaro returns the data you asked for, which can include scenario settings, collections, conversations, analytics and evaluation results. Your AI provider processes that data under its own terms.
+- Conversations can contain personal data from your shoppers.
+- Some actions change or delete data, publish to a live site or use credits. Review them before you approve them.
+- An authorization lasts at most 30 days. Revoke it at https://app.scenaro.io/oauth/connections.
+
+Sites that you build with the setup skills connect to Scenaro separately, through `api.scenaro.io` and `cdn.scenaro.io`. See the [Scenaro privacy policy](https://scenaro.io/privacy).
+
+[Product documentation](https://docs.scenaro.io) · [Connector documentation](https://mcp.scenaro.io/docs) · [Support](https://mcp.scenaro.io/support) · [Connector privacy](https://mcp.scenaro.io/privacy) · [Terms](https://mcp.scenaro.io/terms)
+
+## Development
+
+`python3 scripts/package.py` checks the manifests and writes the ZIP files to `.artifacts/`. Keep the same version in `server.json`, `plugin.json`, each client manifest and the Claude marketplace entry. A matching `v<version>` tag creates a draft GitHub release.
+
+The `openai` archive is the only one with OAuth settings in `mcp.json`: OpenAI requires them there, and the Agent Plugins 1.0.0 schema does not allow them.
+
+This repository contains plugin metadata, instructions and static assets only. It contains no credentials, user data or server implementation. Each directory decides on its own listings.
