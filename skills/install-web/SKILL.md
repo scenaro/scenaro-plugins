@@ -21,7 +21,7 @@ The publication ID is public. No API key belongs in the browser code.
 
 ## React
 
-Add `@scenaro/sdk` to the project's dependencies with the package manager its lockfile shows. Check that its peer dependencies are present: `react`, `react-dom`, `livekit-client` and `@livekit/components-react`.
+`@scenaro/sdk` is Scenaro's own package (MIT, source at https://github.com/scenaro/sdk). Tell the person which packages will be added and get approval first. Then add it to the project's dependencies with the package manager its lockfile shows. Check that its peer dependencies are present: `react`, `react-dom`, `livekit-client` and `@livekit/components-react`.
 
 ```tsx
 import { RoomAudioRenderer } from '@livekit/components-react';

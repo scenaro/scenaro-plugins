@@ -14,55 +14,22 @@ Scenaro is an AI adviser, by voice or in writing, that helps shoppers describe w
 
 The setup skills are plain instructions. They work without connecting an account. The plugin cannot create a Scenaro account: for a site that does not run on Shopify or Magento, write to hello@scenaro.io.
 
-## Install
+## Connect
 
-### Claude Code
-
-```sh
-claude plugin marketplace add scenaro/scenaro-plugins
-claude plugin install scenaro@scenaro
-```
-
-Open `/mcp` to sign in to Scenaro.
-
-### Codex
-
-```sh
-codex plugin marketplace add scenaro/scenaro-plugins
-codex plugin add scenaro@scenaro
-```
-
-### Cursor
-
-Install this plugin from its repository, or add the MCP server:
-
-```json
-{"mcpServers":{"scenaro":{"url":"https://mcp.scenaro.io/mcp"}}}
-```
-
-### VS Code with GitHub Copilot
-
-Run "Chat: Install Plugin from Source" and enter `https://github.com/scenaro/scenaro-plugins`.
-
-### Google Antigravity
-
-```sh
-agy plugin install https://github.com/scenaro/scenaro-plugins
-```
-
-### Mistral Vibe
-
-Copy this repository to `~/.vibe/plugins/scenaro`, then run `/reload-plugins` and `/mcp login scenaro`.
-
-### Any other MCP client
-
-Add the remote server `https://mcp.scenaro.io/mcp` (streamable HTTP, OAuth sign-in).
+The setup guides work as soon as the plugin is installed. To manage an existing account, open `/mcp` and sign in to Scenaro.
 
 ## Try it
 
 - "Help me add Scenaro to my online store."
 - "List my Scenaro applications and scenarios."
 - "Review my scenario configuration without making changes."
+
+## Packages the guides can add
+
+The plugin installs nothing by itself. When you ask for a setup, the guides use packages published by Scenaro, and Claude asks before adding them to your project:
+
+- [`@scenaro/sdk`](https://www.npmjs.com/package/@scenaro/sdk) on npm, MIT licence, [public source](https://github.com/scenaro/sdk)
+- `scenaro/module-connector`, from Adobe Commerce Marketplace, for Magento only
 
 ## Permissions and data
 
