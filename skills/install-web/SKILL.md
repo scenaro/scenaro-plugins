@@ -24,6 +24,7 @@ The publication ID is public. No API key belongs in the browser code.
 Add `@scenaro/sdk` to the project's dependencies with the package manager its lockfile shows. Check that its peer dependencies are present: `react`, `react-dom`, `livekit-client` and `@livekit/components-react`.
 
 ```tsx
+import { RoomAudioRenderer } from '@livekit/components-react';
 import { ScenaroProvider, useScenaroSession } from '@scenaro/sdk/react';
 
 function Assistant({ publicationId }: { publicationId: string }) {
@@ -36,7 +37,7 @@ function Assistant({ publicationId }: { publicationId: string }) {
     <section>
       <button
         disabled={status === 'connecting'}
-        onClick={() => (live ? end() : start())}
+        onClick={() => (live ? end() : start().catch(() => {}))}
       >
         {live ? 'End' : 'Ask for advice'}
       </button>
@@ -51,12 +52,14 @@ function Assistant({ publicationId }: { publicationId: string }) {
 export function ShoppingAssistant({ publicationId }: { publicationId: string }) {
   return (
     <ScenaroProvider apiUrl="https://api.scenaro.io">
+      <RoomAudioRenderer />
       <Assistant publicationId={publicationId} />
     </ScenaroProvider>
   );
 }
 ```
 
+- The SDK does not play audio. Keep one `<RoomAudioRenderer />` inside `ScenaroProvider`: without it the session connects but stays silent.
 - Start only from a click, so the browser can ask for the microphone.
 - For text only, pass `inputMode: 'text'`, `outputMode: 'text'` and `microphone: false`, then use `sendText`.
 - If the API URL already ends in `/v1`, pass `apiPathPrefix=""` to the provider.
@@ -68,8 +71,19 @@ When the scenario declares frontend tools, pass handlers with the same names in 
 
 ```ts
 import { ScenaroSession } from '@scenaro/sdk';
+import { RoomEvent, Track, type Room } from 'livekit-client';
 
 const session = new ScenaroSession({ apiUrl: 'https://api.scenaro.io' });
+const room = session.room as Room;
+
+// The SDK does not play audio: attach the assistant's voice before the first start.
+room.on(RoomEvent.TrackSubscribed, (track) => {
+  if (track.kind === Track.Kind.Audio) document.body.appendChild(track.attach());
+});
+room.on(RoomEvent.TrackUnsubscribed, (track) => {
+  track.detach().forEach((element) => element.remove());
+});
+
 session.on('message', (message) => console.log(message.role, message.content));
 session.on('error', (error) => console.error(error.code, error.message));
 
@@ -95,7 +109,7 @@ If the site sends a Content Security Policy, allow these hosts on the page that 
 ## Check the result
 
 1. Build and type-check the project.
-2. Open the page, start a session, ask for a product and end the session.
+2. Open the page, start a session, ask for a product, check that you hear the answer, and end the session.
 3. Refuse the microphone once and check that the page explains the problem.
 4. Report what you tested and what you could not test. A successful build does not prove that a conversation works.
 
