@@ -1,6 +1,6 @@
 {
   "name": "scenaro",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
   "author": {
     "name": "Scenaro",
@@ -17,7 +17,6 @@
     "mcp",
     "scenaro"
   ],
-  "mcpServers": "./.mcp.json",
   "repository": "https://github.com/scenaro/scenaro-plugins",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://mcp.scenaro.io/privacy",

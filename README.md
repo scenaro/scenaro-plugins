@@ -7,16 +7,16 @@ Scenaro is an AI adviser, by voice or in writing, that helps shoppers describe w
 | You want to | Skill | Scenaro account |
 | --- | --- | --- |
 | Choose how to begin | `get-started` | Not needed |
-| Add Scenaro to a React app, a JavaScript app or any site | `install-web` | Needed to run a conversation |
-| Add Scenaro to a Shopify store | `install-shopify` | Set up from the Shopify app |
-| Add Scenaro to Magento or Adobe Commerce | `install-magento` | Set up from the connector |
+| Add Scenaro to a React app, a JavaScript app or any site | `website-integration` | Needed to run a conversation |
+| Add Scenaro to a Shopify store | `shopify-setup` | Set up from the Shopify app |
+| Add Scenaro to Magento or Adobe Commerce | `magento-setup` | Set up from the connector |
 | Inspect or edit existing experiences | `voice-experiences` | Needed |
 
 The setup skills are plain instructions. They work without connecting an account. The plugin cannot create a Scenaro account: for a site that does not run on Shopify or Magento, write to hello@scenaro.io.
 
 ## Connect
 
-The setup guides work as soon as the plugin is installed. To manage an existing account, open `/mcp` and sign in to Scenaro.
+The setup guides work without an account. To manage an existing account, sign in to Scenaro when Claude asks for it.
 
 ## Try it
 
@@ -24,17 +24,17 @@ The setup guides work as soon as the plugin is installed. To manage an existing 
 - "List my Scenaro applications and scenarios."
 - "Review my scenario configuration without making changes."
 
-## What you install yourself
+## What you add yourself
 
-The plugin installs no package, app or extension, and its guides tell Claude not to install one either. You add what your store needs, from the official page:
+The plugin adds no package, app or extension, and its guides tell Claude not to do it either. Use the official page for your store:
 
-- Website: [`@scenaro/sdk`](https://www.npmjs.com/package/@scenaro/sdk), MIT licence, [public source](https://github.com/scenaro/sdk). Claude can then write the component in your project.
-- Shopify: the [Scenaro app](https://apps.shopify.com/scenaro).
-- Magento: the "AI Shopping Experience" extension on Adobe Commerce Marketplace, following the [installation guide](https://docs.scenaro.io/install/magento/).
+- [Website](https://docs.scenaro.io/install/sdk/)
+- [Shopify](https://apps.shopify.com/scenaro)
+- [Magento and Adobe Commerce](https://docs.scenaro.io/install/magento/)
 
 ## Permissions and data
 
-The plugin contains instructions and the address of one remote server, `https://mcp.scenaro.io/mcp`. It runs no local program, hook or telemetry.
+The plugin contains instructions and the address of one remote server, `https://mcp.scenaro.io/mcp`. It runs no local program and sends no telemetry.
 
 When you connect the server:
 
