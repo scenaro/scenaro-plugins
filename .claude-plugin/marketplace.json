@@ -11,7 +11,7 @@
       "name": "scenaro",
       "source": "./",
       "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
-      "version": "0.4.2",
+      "version": "0.4.4",
       "category": "Developer Tools"
     }
   ]
