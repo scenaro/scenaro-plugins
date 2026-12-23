@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import re
+import shutil
 import zipfile
 
 root = Path(__file__).resolve().parents[1]
@@ -133,3 +134,21 @@ upload['mcpServers']['scenaro']['extensions'] = {'com.openai': {'auth': {
 pack('openai', [root / 'plugin.json', *common], [('mcp.json', upload)])
 if 'demo_recording_url' not in openai['review']:
     print('Note: the OpenAI review also needs review.demo_recording_url, which is not set yet')
+
+# The Claude directory reads its own branch. Generate its content so that it cannot drift from this one.
+branch = out / 'claude-directory'
+shutil.rmtree(branch, ignore_errors=True)
+(branch / '.claude-plugin').mkdir(parents=True)
+manifest = load('.claude-plugin/plugin.json')
+del manifest['mcpServers']  # Claude finds .mcp.json by itself.
+manifest['icon'] = './.claude-plugin/icon.png'
+(branch / '.claude-plugin/plugin.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
+shutil.copy(root / 'assets/icon.png', branch / '.claude-plugin/icon.png')
+for name in ('.mcp.json', 'LICENSE'):
+    shutil.copy(root / name, branch / name)
+shutil.copytree(root / 'skills', branch / 'skills')
+readme = re.sub(r'<!-- main only -->\n.*?<!-- /main only -->\n+', '', (root / 'README.md').read_text(), flags=re.S)
+require('main only' not in readme, 'README markers')
+(branch / 'README.md').write_text(readme.rstrip() + '\n\nThis branch holds only the files that the Claude directory needs. '
+                                  'Development happens on the [main branch](https://github.com/scenaro/scenaro-plugins).\n')
+print(f'Generated the claude-directory branch {version}')

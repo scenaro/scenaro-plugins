@@ -5,7 +5,7 @@ description: Inspect and manage Scenaro voice experiences through the connected 
 
 # Scenaro voice experiences
 
-Use the Scenaro MCP tools. Read the connected account before any other call, then stay inside that company. If the server is not connected, ask the user to sign in through their client. For a first installation, use `get-started`.
+Use the Scenaro MCP tools. Read the connected account before any other call, then stay inside that company. If the server is not connected, ask the user to sign in through their client. For a first setup, use `get-started`.
 
 - Read applications, scenarios, conversations, collections, and analytics before proposing a change.
 - Edit a draft or create a version only when the user asks for that change.
