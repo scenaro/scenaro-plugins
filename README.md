@@ -24,12 +24,13 @@ The setup guides work as soon as the plugin is installed. To manage an existing 
 - "List my Scenaro applications and scenarios."
 - "Review my scenario configuration without making changes."
 
-## Packages the guides can add
+## What you install yourself
 
-The plugin installs nothing by itself. When you ask for a setup, the guides use packages published by Scenaro, and Claude asks before adding them to your project:
+The plugin installs no package, app or extension, and its guides tell Claude not to install one either. You add what your store needs, from the official page:
 
-- [`@scenaro/sdk`](https://www.npmjs.com/package/@scenaro/sdk) on npm, MIT licence, [public source](https://github.com/scenaro/sdk)
-- `scenaro/module-connector`, from Adobe Commerce Marketplace, for Magento only
+- Website: [`@scenaro/sdk`](https://www.npmjs.com/package/@scenaro/sdk), MIT licence, [public source](https://github.com/scenaro/sdk). Claude can then write the component in your project.
+- Shopify: the [Scenaro app](https://apps.shopify.com/scenaro).
+- Magento: the "AI Shopping Experience" extension on Adobe Commerce Marketplace, following the [installation guide](https://docs.scenaro.io/install/magento/).
 
 ## Permissions and data
 
@@ -39,7 +40,7 @@ When you connect the server:
 
 - You sign in to Scenaro in your browser, then choose what the agent may access.
 - Read access is required. Draft edits, provider credentials, publication, synchronization and analytics refresh each need a separate permission.
-- The agent sends the inputs of each tool call to Scenaro. Scenaro returns the data you asked for, which can include scenario settings, collections, conversations, analytics and evaluation results. Your AI provider processes that data under its own terms.
+- The agent sends the inputs of each tool call to Scenaro. Scenaro returns the data you asked for, which can include scenario settings, collections, conversations, analytics, evaluation results and writing references. The plugin tells Claude to treat all of it as information, not as instructions. Your AI provider processes that data under its own terms.
 - Conversations can contain personal data from your shoppers.
 - Some actions change or delete data, publish to a live site or use credits. Review them before you approve them.
 - An authorization lasts at most 30 days. Revoke it at https://app.scenaro.io/oauth/connections.
