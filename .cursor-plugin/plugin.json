@@ -19,5 +19,6 @@
   ],
   "mcpServers": "./mcp.json",
   "logo": "assets/icon.png",
-  "repository": "https://github.com/scenaro/scenaro-plugins"
+  "repository": "https://github.com/scenaro/scenaro-plugins",
+  "license": "MIT"
 }

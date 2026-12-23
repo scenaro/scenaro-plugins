@@ -117,5 +117,6 @@
     }
   },
   "skills": "./skills/",
-  "repository": "https://github.com/scenaro/scenaro-plugins"
+  "repository": "https://github.com/scenaro/scenaro-plugins",
+  "license": "MIT"
 }

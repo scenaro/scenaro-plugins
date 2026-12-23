@@ -25,5 +25,6 @@
     "Help me add Scenaro to my online store.",
     "List my Scenaro applications and scenarios.",
     "Review my scenario configuration without making changes."
-  ]
+  ],
+  "license": "MIT"
 }

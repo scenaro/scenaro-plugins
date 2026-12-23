@@ -24,5 +24,6 @@
   "displayName": "Scenaro",
   "documentationUrl": "https://docs.scenaro.io",
   "supportUrl": "https://mcp.scenaro.io/support",
-  "termsOfServiceUrl": "https://mcp.scenaro.io/terms"
+  "termsOfServiceUrl": "https://mcp.scenaro.io/terms",
+  "license": "MIT"
 }
