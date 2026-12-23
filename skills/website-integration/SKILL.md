@@ -5,12 +5,9 @@ description: Write or debug the Scenaro voice or text assistant component in a R
 
 # Scenaro on a website
 
-This skill covers the component code. The developer sets up the SDK or the widget first, with the official pages:
+This skill covers the component code in a project that already has the Scenaro SDK. If it does not, point the developer to the [documentation](https://docs.scenaro.io) and wait. Do not add it yourself.
 
-- [SDK for React and JavaScript](https://docs.scenaro.io/install/sdk/)
-- [Ready-made widget](https://docs.scenaro.io/install/widget/)
-
-If the project does not have them yet, point to the page and wait. Do not add them yourself.
+For a site that only needs the ready-made interface, the documentation also describes a widget.
 
 ## Before you start
 
@@ -22,43 +19,7 @@ The publication ID is public. No API key belongs in the browser code.
 
 ## React component
 
-This example was written for version 0.4 of the SDK:
-
-```tsx
-import { RoomAudioRenderer } from '@livekit/components-react';
-import { ScenaroProvider, useScenaroSession } from '@scenaro/sdk/react';
-
-function Assistant({ publicationId }: { publicationId: string }) {
-  const { status, error, messages, start, end } = useScenaroSession({
-    scenario: publicationId,
-  });
-  const live = status === 'connected' || status === 'reconnecting';
-
-  return (
-    <section>
-      <button
-        disabled={status === 'connecting'}
-        onClick={() => (live ? end() : start().catch(() => {}))}
-      >
-        {live ? 'End' : 'Ask for advice'}
-      </button>
-      {error && <p role="alert">{error.message}</p>}
-      {messages.map((message, index) => (
-        <p key={index}>{message.content}</p>
-      ))}
-    </section>
-  );
-}
-
-export function ShoppingAssistant({ publicationId }: { publicationId: string }) {
-  return (
-    <ScenaroProvider apiUrl="https://api.scenaro.io">
-      <RoomAudioRenderer />
-      <Assistant publicationId={publicationId} />
-    </ScenaroProvider>
-  );
-}
-```
+Start from the example in the [React guide](https://docs.scenaro.io/build/react-integration/) and adapt it to the project's own design. Then check these points:
 
 - The SDK does not play audio. Keep one `<RoomAudioRenderer />` inside `ScenaroProvider`: without it the session connects but stays silent.
 - Start only from a click, so the browser can ask for the microphone.
