@@ -128,6 +128,7 @@ upload['mcpServers']['scenaro']['extensions'] = {'com.openai': {'auth': {
     'authorizationUrl': origin + '/oauth/authorize',
     'tokenUrl': origin + '/oauth/token',
     'registrationUrl': origin + '/oauth/register',
+    'resource': endpoint,
     'baseScopes': ['scenaro:read'],
     'client': {'mode': 'dcr'},
 }}}

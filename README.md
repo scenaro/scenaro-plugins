@@ -93,7 +93,7 @@ When you connect the server:
 
 Sites that you build with the setup skills connect to Scenaro separately, through `api.scenaro.io` and `cdn.scenaro.io`. See the [Scenaro privacy policy](https://scenaro.io/privacy).
 
-[Product documentation](https://docs.scenaro.io) · [Connector documentation](https://mcp.scenaro.io/docs) · [Support](https://mcp.scenaro.io/support) · [Connector privacy](https://mcp.scenaro.io/privacy) · [Terms](https://mcp.scenaro.io/terms)
+[Product documentation](https://docs.scenaro.io) · [Connector documentation](https://mcp.scenaro.io/en/docs) · [Support](https://mcp.scenaro.io/en/support) · [Connector privacy](https://mcp.scenaro.io/en/privacy) · [Terms](https://mcp.scenaro.io/en/terms)
 
 <!-- main only -->
 ## Development

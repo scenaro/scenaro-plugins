@@ -1,14 +1,14 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scenaro",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
   "author": {
     "name": "Scenaro",
     "email": "hello@scenaro.io",
     "url": "https://scenaro.io"
   },
-  "homepage": "https://mcp.scenaro.io/docs",
+  "homepage": "https://mcp.scenaro.io/en/docs",
   "repository": "https://github.com/scenaro/scenaro-plugins",
   "keywords": [
     "ecommerce",
@@ -40,9 +40,9 @@
           "Publish with explicit permission"
         ],
         "websiteURL": "https://mcp.scenaro.io",
-        "supportURL": "https://mcp.scenaro.io/support",
-        "privacyPolicyURL": "https://mcp.scenaro.io/privacy",
-        "termsOfServiceURL": "https://mcp.scenaro.io/terms",
+        "supportURL": "https://mcp.scenaro.io/en/support",
+        "privacyPolicyURL": "https://mcp.scenaro.io/en/privacy",
+        "termsOfServiceURL": "https://mcp.scenaro.io/en/terms",
         "defaultPrompt": [
           "Help me add Scenaro to my online store.",
           "List my Scenaro applications and scenarios.",
