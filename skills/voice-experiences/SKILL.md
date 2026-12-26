@@ -24,6 +24,8 @@ Do this when the user asks for a new shopping adviser. Propose the name, tone, g
 2. Create the scenario draft in the chosen application, then its service, then set that service as `default_service_id`. The update replaces the draft, so send every field again.
 3. Link the product collection to the scenario, and add a feature of type `collection:items:search` for the same collection. Without both, the adviser cannot show products.
 4. Show what is ready. Creating a version puts it on the latest publication, so ask before this step.
-5. After publication, give the preview link and the publication ID. For the site itself, use `website-integration`.
+5. After publication, give the preview link and the official tag for the site, with the real publication ID. Never write a custom iframe:
+   `<script src="https://cdn.scenaro.io/widget.js" data-publication-id="..." data-entries="floating"></script>`
+   Options are in the [widget guide](https://docs.scenaro.io/install/widget). For React, use `website-integration`.
 
 If a step fails, read the current state before trying again, and do not create a second scenario.
