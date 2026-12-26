@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "scenaro",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
   "author": {
     "name": "Scenaro",
@@ -67,10 +67,10 @@
               "expected_behavior": "Return the account/company selected during authorization."
             },
             {
-              "description": "Discover the company",
-              "prompt": "List the Scenaro company available to this connection.",
-              "tools_triggered": "scenaro_list_companies",
-              "expected_behavior": "Return only the consented company."
+              "description": "Edit a draft without publishing",
+              "prompt": "In Review Demo Store, change the opening message of Demo product adviser to: Hi! Which trip are you preparing? Show me before and after. Do not publish.",
+              "tools_triggered": "scenaro_get_scenario, scenaro_update_scenario",
+              "expected_behavior": "Save the draft and show both messages. Do not create a version or publish. Needs the Edit permission."
             },
             {
               "description": "List applications",

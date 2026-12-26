@@ -129,43 +129,14 @@ upload['mcpServers']['scenaro']['extensions'] = {'com.openai': {'auth': {
     'tokenUrl': origin + '/oauth/token',
     'registrationUrl': origin + '/oauth/register',
     'resource': endpoint,
-    'baseScopes': ['scenaro:read'],
+    # ChatGPT requests exactly these. The consent screen still leaves every write scope unticked.
+    # Provider keys and administration stay out: keys must not go through a chat.
+    'baseScopes': ['scenaro:read', 'scenaro:write', 'scenaro:publish', 'scenaro:sync',
+                   'scenaro:analytics:refresh'],
     'client': {'mode': 'dcr'},
 }}}
 
-# The OpenAI portal requests baseScopes only, so ChatGPT never receives a write tool. The listing in
-# that upload must not promise one. Other clients can request the write scopes and keep the full text.
-swaps = {
-    'a connection to inspect and manage it.': 'a read-only connection to inspect it.',
-    'Add and manage a store adviser': 'Add and review a store adviser',
-    'With separate permissions, edit drafts, create versions, publish a selected version, synchronize a '
-    'connector or refresh analytics. ': 'The connection is read-only: it cannot change or publish anything. ',
-    'tools to inspect and manage experiences': 'read-only tools to inspect experiences',
-    'Avec des autorisations distinctes, modifiez un brouillon, créez une version, publiez une version choisie, '
-    'synchronisez un connecteur ou recalculez les statistiques. ':
-        'La connexion est en lecture seule : elle ne peut rien modifier ni publier. ',
-}
-
-
-def reword(value):
-    if isinstance(value, dict):
-        return {key: reword(item) for key, item in value.items()}
-    if isinstance(value, list):
-        return [reword(item) for item in value]
-    if isinstance(value, str):
-        for old, new in swaps.items():
-            value = value.replace(old, new)
-    return value
-
-
-for old in swaps:
-    require(old in json.dumps(portable, ensure_ascii=False), 'OpenAI wording not found: ' + old)
-read_only = reword(portable)
-read_only['extensions']['com.openai']['interface']['capabilities'] = [
-    item for item in listing['capabilities'] if not item.startswith(('Manage ', 'Publish '))]
-require(len(read_only['extensions']['com.openai']['interface']['shortDescription']) <= 30, 'OpenAI subtitle length')
-require(120 <= len(read_only['description']) <= 160, 'OpenAI description length')
-pack('openai', common, [('plugin.json', read_only), ('mcp.json', upload)])
+pack('openai', [root / 'plugin.json', *common], [('mcp.json', upload)])
 if 'demo_recording_url' not in openai['review']:
     print('Note: the OpenAI review also needs review.demo_recording_url, which is not set yet')
 
