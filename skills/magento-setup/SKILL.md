@@ -5,7 +5,7 @@ description: Explain how to connect the Scenaro extension on Magento Open Source
 
 # Scenaro on Magento
 
-The merchant or their developer adds the extension with the [official guide](https://docs.scenaro.io/install/magento/), on a staging copy first. This skill explains the connection and helps read the result. Do not change the store's settings or files yourself.
+The merchant or their developer adds the extension with the Magento guide in the official Scenaro documentation, on a staging copy first. This skill explains the connection and helps read the result. Do not change the store's settings or files yourself.
 
 ## Connect the store
 
@@ -23,4 +23,4 @@ The merchant does this in the Magento admin, with the same guide:
 3. If the button is blocked, read the browser console. The guide lists the addresses that a Content Security Policy must allow.
 4. If no product comes back, ask the person who runs the store's firewall whether it blocks Scenaro's requests.
 
-Support: hello@scenaro.io. Never send a token.
+For help, use Scenaro support in the plugin listing. Never send a token.

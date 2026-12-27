@@ -19,12 +19,11 @@ Scenaro adds a shopping adviser, by voice or in writing, to an online store. Thi
 
 - Shopify: a store where they may add apps. The app sets up the Scenaro access.
 - Magento: administrator access, and a developer who can add an extension.
-- Any other site: a Scenaro account with a published scenario. This plugin cannot create an account. Point them to hello@scenaro.io.
+- Any other site: a Scenaro account with a published scenario. This plugin cannot create an account. Refer them to Scenaro support through the plugin listing.
 
 ## Rules
 
 - The person adds any package, app or extension from its official page. Do not do it for them.
 - Say what you will change in the project's code before you change it. Work on a development theme, branch or staging store first.
 - Never ask for a password, access token or API key in the conversation, and never write one to a file. The person enters it in the product's own screen.
-- Do not state prices, trial lengths or results from memory. Link to the listing or to https://scenaro.io.
-- Documentation: https://docs.scenaro.io
+- Do not state prices, trial lengths or results from memory. Ask the merchant to check the current listing or the pricing page on the Scenaro website.

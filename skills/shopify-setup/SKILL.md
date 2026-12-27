@@ -5,7 +5,7 @@ description: Guide a merchant through choosing a Scenaro scenario on a Shopify s
 
 # Scenaro on Shopify
 
-The merchant adds the app from its [Shopify App Store page](https://apps.shopify.com/scenaro), which shows the current plans and permissions. This skill starts after that.
+The merchant adds the app from the Scenaro AI Shopping Experience listing in the Shopify App Store, which shows the current plans and permissions. This skill starts after that.
 
 The merchant performs these steps in Shopify. Do not ask for their Shopify or Scenaro password, and do not edit theme code: the app uses a theme app embed.
 
@@ -24,6 +24,6 @@ To avoid touching the live theme, duplicate it, open the copy in the theme edito
 - The floating button and the product-page button have separate settings.
 - Reload without the browser cache, then test without browser extensions.
 
-If it still fails, the merchant can write to hello@scenaro.io with the store address, the theme name and the time of the test. No password or token is needed.
+If it still fails, the merchant can contact Scenaro support through the app listing with the store address, the theme name and the time of the test. No password or token is needed.
 
 To remove Scenaro from the storefront, turn the app embed off and save.
