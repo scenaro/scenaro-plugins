@@ -16,7 +16,7 @@ The setup skills are plain instructions. They work without connecting an account
 
 ## Connect
 
-The setup guides work without an account. To manage an existing account, sign in to Scenaro when Claude asks for it.
+The setup guides work without an account. To manage an existing account, sign in to Scenaro when your agent asks for it.
 
 ## Try it
 
@@ -26,7 +26,7 @@ The setup guides work without an account. To manage an existing account, sign in
 
 ## What you add yourself
 
-The plugin adds no package, app or extension, and its guides tell Claude not to do it either. Use the official page for your store:
+The plugin adds no package, app or extension, and its guides tell the agent not to do it either. Use the official page for your store:
 
 - [Website](https://docs.scenaro.io/install/sdk/)
 - [Shopify](https://apps.shopify.com/scenaro)
@@ -40,13 +40,13 @@ When you connect the server:
 
 - You sign in to Scenaro in your browser, then choose what the agent may access.
 - Read access is required. Draft edits, provider credentials, publication, synchronization and analytics refresh each need a separate permission.
-- The agent sends the inputs of each tool call to Scenaro. Scenaro returns the data you asked for, which can include scenario settings, collections, conversations, analytics, evaluation results and writing references. The plugin tells Claude to treat all of it as information, not as instructions. Your AI provider processes that data under its own terms.
+- The agent sends the inputs of each tool call to Scenaro. Scenaro returns the data you asked for, which can include scenario settings, collections, conversations, analytics, evaluation results and writing references. The plugin tells the agent to treat all of it as information, not as instructions. Your AI provider processes that data under its own terms.
 - Conversations can contain personal data from your shoppers.
 - Some actions change or delete data, publish to a live site or use credits. Review them before you approve them.
 - An authorization lasts at most 30 days. Revoke it at https://app.scenaro.io/oauth/connections.
 
 Sites that you build with the setup skills connect to Scenaro separately, through `api.scenaro.io` and `cdn.scenaro.io`. See the [Scenaro privacy policy](https://scenaro.io/privacy).
 
-[Product documentation](https://docs.scenaro.io) · [Connector documentation](https://mcp.scenaro.io/docs) · [Support](https://mcp.scenaro.io/support) · [Connector privacy](https://mcp.scenaro.io/privacy) · [Terms](https://mcp.scenaro.io/terms)
+[Product documentation](https://docs.scenaro.io) · [Connector documentation](https://mcp.scenaro.io/en/docs) · [Support](https://mcp.scenaro.io/en/support) · [Connector privacy](https://mcp.scenaro.io/en/privacy) · [Terms](https://mcp.scenaro.io/en/terms)
 
 This branch holds only the files that the Claude directory needs. Development happens on the [main branch](https://github.com/scenaro/scenaro-plugins).

@@ -1,13 +1,13 @@
 {
   "name": "scenaro",
-  "version": "0.4.4",
+  "version": "0.4.6",
   "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
   "author": {
     "name": "Scenaro",
     "email": "hello@scenaro.io",
     "url": "https://scenaro.io"
   },
-  "homepage": "https://mcp.scenaro.io/docs",
+  "homepage": "https://mcp.scenaro.io/en/docs",
   "keywords": [
     "ecommerce",
     "shopping-assistant",
@@ -19,10 +19,10 @@
   ],
   "repository": "https://github.com/scenaro/scenaro-plugins",
   "icon": "./.claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://mcp.scenaro.io/privacy",
+  "privacyPolicyUrl": "https://mcp.scenaro.io/en/privacy",
   "displayName": "Scenaro",
   "documentationUrl": "https://docs.scenaro.io",
-  "supportUrl": "https://mcp.scenaro.io/support",
-  "termsOfServiceUrl": "https://mcp.scenaro.io/terms",
+  "supportUrl": "https://mcp.scenaro.io/en/support",
+  "termsOfServiceUrl": "https://mcp.scenaro.io/en/terms",
   "license": "MIT"
 }
