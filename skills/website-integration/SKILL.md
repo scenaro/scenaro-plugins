@@ -1,37 +1,24 @@
 ---
 name: website-integration
-description: Write or debug the Scenaro voice or text assistant component in a React app that already has the Scenaro SDK, and choose the right integration for another website. Use for Scenaro in website code.
+description: Help a merchant diagnose an existing Scenaro shopping adviser on a website. Use when the adviser is missing, silent, or showing unexpected products in a browser.
 ---
 
-# Scenaro on a website
+# Checking a shopping adviser on a website
 
-This skill covers the component code in a project that already has the Scenaro SDK. If it does not, point the developer to the Scenaro documentation in the plugin listing and wait. Do not add it yourself.
+Ask which page the shopper visited and what they expected to happen. Keep the review read-only. The merchant controls the store and the browser. Do not request private credentials or customer conversations.
 
-For a site that only needs the ready-made interface, the documentation also describes a widget.
+## Choosing an interface
 
-## Before you start
+The standard widget suits a merchant who wants a ready-made adviser. A custom interface suits a team that controls the shopping experience in React. For a new site, refer the merchant to the relevant section of the Scenaro documentation in the plugin listing.
 
-- A publication ID (a UUID) from the person's Scenaro account. If they have none, stop and refer them to Scenaro support. Never invent one.
-- HTTPS, or localhost, for voice. Browsers block the microphone elsewhere.
-- React 18 or later.
+## Diagnosing an existing adviser
 
-The publication ID is public. No API key belongs in the browser code.
+- Missing button. Compare the selected publication with the one the merchant intended to show. A draft alone is not visible to shoppers. Never invent a publication identifier.
+- Empty panel. Check whether the published adviser has a storefront interface. Describe any discrepancy and leave the publication unchanged.
+- Silent voice. Ask whether the shopper started the session by clicking and allowed microphone access on a secure page. A custom React interface needs an audio renderer within the provider. A text conversation should work without microphone permission.
+- Unexpected recommendations. Compare a product in stock with the same item in the linked collection. Check the price, currency and selected variant.
+- Obstructed cart. Ask the merchant to check whether the purchase button remains usable on a phone when the adviser is open and when it is closed.
 
-## React component
+## Reporting the result
 
-Start from the example in the React integration guide in the Scenaro documentation and adapt it to the project's own design. Then check these points:
-
-- The SDK does not play audio. Keep one `RoomAudioRenderer` inside `ScenaroProvider`: without it the session connects but stays silent.
-- Start only from a click, so the browser can ask for the microphone.
-- For text only, set both `inputMode` and `outputMode` to text and `microphone` to false, then use `sendText`.
-- If the API URL already ends in `/v1`, pass an empty string as `apiPathPrefix` to the provider.
-- In a project with server and client components, use a client component.
-
-When the scenario declares frontend tools, pass handlers with the same names in `tools`. Return the real result, or an error. Never report success before the action has happened.
-
-## Check the result
-
-1. Build and type-check the project.
-2. Open the page, start a session, ask for a product, check that you hear the answer, and end the session.
-3. Refuse the microphone once and check that the page explains the problem.
-4. Report what you tested and what you could not test. A successful build does not prove that a conversation works.
+Separate what the merchant observed from possible explanations. Ask the merchant to try a sample request, lower the budget and compare the products still visible. Report any untested steps. A visible button alone does not establish that the adviser can answer.
