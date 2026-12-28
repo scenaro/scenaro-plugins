@@ -7,7 +7,7 @@ Scenaro is an AI adviser, by voice or in writing, that helps shoppers describe w
 | You want to | Skill | Scenaro account |
 | --- | --- | --- |
 | Choose how to begin | `get-started` | Not needed |
-| Add Scenaro to a React app, a JavaScript app or any site | `website-integration` | Needed to run a conversation |
+| Diagnose an existing website integration in read-only mode | `website-integration` | No account needed for initial checks |
 | Add Scenaro to a Shopify store | `shopify-setup` | Set up from the Shopify app |
 | Add Scenaro to Magento or Adobe Commerce | `magento-setup` | Set up from the connector |
 | Inspect or edit existing experiences | `voice-experiences` | Needed |
@@ -49,4 +49,4 @@ Sites that you build with the setup skills connect to Scenaro separately, throug
 
 [Product documentation](https://docs.scenaro.io) · [Connector documentation](https://mcp.scenaro.io/en/docs) · [Support](https://mcp.scenaro.io/en/support) · [Connector privacy](https://mcp.scenaro.io/en/privacy) · [Terms](https://mcp.scenaro.io/en/terms)
 
-This branch holds only the files that the Claude directory needs. Development happens on the [main branch](https://github.com/scenaro/scenaro-plugins).
+Install from Claude Code with `/plugin install scenaro --marketplace scenaro/scenaro-plugins`.
