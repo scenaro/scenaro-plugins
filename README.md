@@ -98,11 +98,11 @@ Sites that you build with the setup skills connect to Scenaro separately, throug
 <!-- main only -->
 ## Development
 
-This branch is the single source for every store. The guides in `skills/`, the texts and the version are the same everywhere; only the manifest format changes from one client to another.
+Set the release version once in `plugin.json`, then run `python3 scripts/sync.py`. Commit the generated changes with the source manifest. Use `python3 scripts/sync.py --check` to detect drift without writing files.
 
-`python3 scripts/package.py` checks that everything matches and writes one ZIP file per store to `.artifacts/`. Keep the same version in `server.json`, `plugin.json`, each client manifest and the Claude marketplace entry. A matching `v<version>` tag creates a draft GitHub release.
+Run `python3 scripts/package.py` to validate and build the client archives in `.artifacts/`. A matching `v<version>` tag creates a draft GitHub release.
 
-The Claude directory reads the `claude-directory` branch, which holds only the files it needs. The same command writes that branch to `.artifacts/claude-directory/`. Never edit the branch by hand: copy the generated folder over it.
+Claude Code installs the reviewed variant in `clients/claude/` through the marketplace. Keep its five guides distinct from the general installation guides in `skills/`. Review changes to both sets when adding features. The same Claude files generate `.artifacts/claude-directory/` for the directory branch.
 
 The `openai` archive is the only one with OAuth settings in `mcp.json`: OpenAI requires them there, and the Agent Plugins 1.0.0 schema does not allow them.
 

@@ -4,6 +4,9 @@ import json
 import re
 import shutil
 import zipfile
+from sync import sync
+
+sync()
 
 root = Path(__file__).resolve().parents[1]
 version = json.loads((root / 'server.json').read_text())['version']
@@ -35,6 +38,7 @@ vibe = portable['extensions']['ai.mistral.vibe']
 require(vibe['schemaVersion'] == 1 and vibe['toolNamespace'] == 'scenaro', 'Mistral extension')
 
 openai = portable['extensions']['com.openai']
+require('demo_recording_url' not in openai['review'], 'Keep the unlisted review video out of public packages')
 listing = openai['interface']
 require(len(listing['displayName']) <= 30 and len(listing['shortDescription']) <= 30, 'listing length')
 require(len(listing['longDescription']) <= 4000, 'listing description length')
@@ -85,7 +89,7 @@ require(codex['extensions']['com.openai'] == {k: v for k, v in openai.items() if
 
 market = load('.claude-plugin/marketplace.json')
 entry = market['plugins'][0]
-require(market['name'] == 'scenaro' and entry['source'] == './', 'Claude marketplace')
+require(market['name'] == 'scenaro' and entry['source'] == './clients/claude', 'Claude marketplace')
 require(entry['version'] == version and entry['description'] == description, 'Claude marketplace entry')
 require(load('.agents/plugins/marketplace.json')['plugins'][0]['source']['path'] == './', 'Codex marketplace')
 
@@ -114,7 +118,6 @@ def pack(name, files, generated=()):
 
 common = [root / 'README.md', *assets, *skills]
 pack('cursor', [root / '.cursor-plugin/plugin.json', root / 'mcp.json', *common])
-pack('claude', [root / '.claude-plugin/plugin.json', root / '.claude-plugin/marketplace.json', root / '.mcp.json', *common])
 pack('codex', [root / '.codex-plugin/plugin.json', root / '.agents/plugins/marketplace.json', root / '.mcp.json',
                root / 'plugin.json', root / 'mcp.json', *common])
 pack('antigravity', [root / '.antigravity-plugin/plugin.json', root / 'mcp_config.json', *common])
@@ -138,22 +141,27 @@ upload['mcpServers']['scenaro']['extensions'] = {'com.openai': {'auth': {
 
 pack('openai', [root / 'plugin.json', *common], [('mcp.json', upload)])
 if 'demo_recording_url' not in openai['review']:
-    print('Note: the OpenAI review also needs review.demo_recording_url, which is not set yet')
+    print('Public archive only. Add the demo URL separately for a private OpenAI submission.')
 
-# The Claude directory reads its own branch. Generate its content so that it cannot drift from this one.
+# The marketplace and directory must both use the reviewed Claude guides.
+client = root / entry['source']
 branch = out / 'claude-directory'
 shutil.rmtree(branch, ignore_errors=True)
-(branch / '.claude-plugin').mkdir(parents=True)
-manifest = load('.claude-plugin/plugin.json')
-del manifest['mcpServers']  # Claude finds .mcp.json by itself.
-manifest['icon'] = './.claude-plugin/icon.png'
-(branch / '.claude-plugin/plugin.json').write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + '\n')
-shutil.copy(root / 'assets/icon.png', branch / '.claude-plugin/icon.png')
-for name in ('.mcp.json', 'LICENSE'):
-    shutil.copy(root / name, branch / name)
-shutil.copytree(root / 'skills', branch / 'skills')
-readme = re.sub(r'<!-- main only -->\n.*?<!-- /main only -->\n+', '', (root / 'README.md').read_text(), flags=re.S)
-require('main only' not in readme, 'README markers')
-(branch / 'README.md').write_text(readme.rstrip() + '\n\nThis branch holds only the files that the Claude directory needs. '
-                                  'Development happens on the [main branch](https://github.com/scenaro/scenaro-plugins).\n')
-print(f'Generated the claude-directory branch {version}')
+paths = ['.claude-plugin/plugin.json', '.claude-plugin/icon.png', '.mcp.json', 'LICENSE', 'README.md']
+paths += [str(path.relative_to(root)) for path in skills]
+require(set((client / 'skills').glob('*/SKILL.md')) == {client / p.relative_to(root) for p in skills},
+        'Claude skill set differs from portable plugin')
+for path in paths:
+    source = client / path
+    if path.endswith('SKILL.md'):
+        require(source.read_text().startswith('---\nname: ' + source.parent.name + '\n'),
+                f'Claude skill name mismatch: {path}')
+    (branch / path).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, branch / path)
+with zipfile.ZipFile(out / f'scenaro-claude-{version}.zip', 'w', zipfile.ZIP_DEFLATED) as archive:
+    for path in paths:
+        archive.write(branch / path, path)
+    # In the standalone ZIP, the reviewed plugin is already at the archive root.
+    zipped_market = {**market, 'plugins': [{**entry, 'source': './'}]}
+    archive.writestr('.claude-plugin/marketplace.json', json.dumps(zipped_market, indent=2) + '\n')
+print(f'Validated Claude marketplace and generated claude-directory {version}')

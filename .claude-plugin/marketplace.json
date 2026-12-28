@@ -9,9 +9,9 @@
   "plugins": [
     {
       "name": "scenaro",
-      "source": "./",
+      "source": "./clients/claude",
       "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
-      "version": "0.4.6",
+      "version": "0.5.0",
       "category": "Developer Tools"
     }
   ]

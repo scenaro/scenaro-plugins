@@ -1,6 +1,6 @@
 {
   "name": "scenaro",
-  "version": "0.4.6",
+  "version": "0.5.0",
   "description": "Guides for adding the Scenaro shopping assistant to a website, Shopify or Magento store, and a connection to inspect and manage it.",
   "author": {
     "name": "Scenaro",
@@ -106,7 +106,7 @@
       },
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "publication": {
-        "release_notes": "First public release. Setup guides for websites, Shopify and Magento, and tools to inspect and manage experiences in an existing Scenaro account.",
+        "release_notes": "Aligned plugin metadata and packaging across clients. The Scenaro MCP endpoint and authorization options remain unchanged.",
         "translations": {
           "fr-FR": {
             "subtitle": "Un conseiller pour votre site",
