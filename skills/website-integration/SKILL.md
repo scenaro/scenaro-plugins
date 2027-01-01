@@ -5,6 +5,8 @@ description: Write or debug the Scenaro voice or text assistant component in a R
 
 # Scenaro on a website
 
+For a new standalone project or a storefront prototype, use the new project path in `get-started` before applying the existing-site requirements below. The local sample does not need a publication.
+
 This skill covers the component code in a project that already has the Scenaro SDK. If it does not, point the developer to the [documentation](https://docs.scenaro.io) and wait. Do not add it yourself.
 
 For a site that only needs the ready-made interface, the documentation also describes a widget.
