@@ -17,6 +17,8 @@ The setup skills are plain instructions. They work without connecting an account
 <!-- main only -->
 ## Start a new project
 
+[Create a storefront from the GitHub template](https://github.com/scenaro/storefront-starter/generate) · [Browse the source and setup guide](https://github.com/scenaro/storefront-starter)
+
 Ask the connected agent to build a local prototype from a brief. For example, “Create a shopping adviser that helps people choose a tent for four. Start with the Scenaro storefront example and show me the local result before publishing anything.”
 
 The agent can read `projectStart` from `scenaro_guide_experience`. The storefront is at `scenaro://starter/refuge` and the minimal text example is at `scenaro://starter`. Tool-only clients can pass either URI as the exact `intent` to the same guide to retrieve the source files.

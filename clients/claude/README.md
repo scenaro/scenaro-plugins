@@ -20,6 +20,8 @@ The setup guides work without an account. To manage an existing account, sign in
 
 ## Try it
 
+[Create a storefront from the GitHub template](https://github.com/scenaro/storefront-starter/generate) · [Browse the source and setup guide](https://github.com/scenaro/storefront-starter)
+
 - "Show me the starting files for a new Scenaro shopping adviser. I don’t have a store yet."
 
 For a new project, the agent can look up `projectStart` in `scenaro_guide_experience`. Read `scenaro://starter/refuge` for the storefront or `scenaro://starter` for a text example. If the client only supports tools, pass the exact resource URI in the guide’s `intent` field. The returned source files are separate from the plugin. A developer can run the catalogue locally before connecting a test publication.
